@@ -33,17 +33,20 @@
     <section class="hero" id="top">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <h1>Turnkey MEP contracting for <em>UAE projects.</em></h1>
-          <p class="hero-lede">For developers and building owners with a project or tender to discuss.</p>
+          <h1>Turnkey MEP contracting for UAE projects.</h1>
+          <p class="hero-lede">Integrated mechanical, electrical and plumbing solutions — coordinated from planning through execution and handover.</p>
+          <form class="hero-lead-form" id="heroLeadForm">
+            <label class="visually-hidden" for="heroEmail">Business email</label>
+            <div class="hero-lead-control">
+              <input id="heroEmail" name="email" type="email" placeholder="Enter Your Business Email" autocomplete="email" aria-label="Business email" required>
+              <button class="button orange" type="submit">Book Callback</button>
+            </div>
+            <p class="hero-form-feedback" id="heroFormFeedback" role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <form class="hero-lead-form" id="heroLeadForm">
-          <label for="heroName">Name</label>
-          <input id="heroName" name="name" autocomplete="name" required>
-          <label for="heroEmail">Business email</label>
-          <input id="heroEmail" name="email" type="email" autocomplete="email" required>
-          <button class="button orange" type="submit">Contact our sales engineer <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
-          <p class="hero-form-feedback" id="heroFormFeedback" role="status" aria-live="polite"></p>
-        </form>
+        <div class="hero-visual">
+          <div class="image-placeholder hero-image" role="img" aria-label="Project image placeholder"><span class="hero-image-label">PROJECT IMAGE PLACEHOLDER</span></div>
+        </div>
       </div>
     </section>
 

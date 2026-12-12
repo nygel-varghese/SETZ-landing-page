@@ -35,6 +35,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "Escape" && !menu.hidden) closeMenu();
   });
 
+  // Keep the hero callback form from submitting to the current page until a destination is configured.
+  const heroForm = document.getElementById("heroLeadForm");
+  const heroFormFeedback = document.getElementById("heroFormFeedback");
+  heroForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!heroForm.reportValidity()) return;
+    heroFormFeedback.textContent = "Callback requests are not connected yet. Please use the project enquiry form below.";
+  });
+
   // Solutions tabs
   const solutionData = {
     mechanical: {
