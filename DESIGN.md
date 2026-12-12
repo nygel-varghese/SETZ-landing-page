@@ -3,6 +3,8 @@ name: SETZ
 description: The Project Brief — a direct, industrial identity for turnkey MEP contracting.
 colors:
   navy: "#091B49"
+  logo-navy: "#0B1D4A"
+  logo-gray: "#646464"
   orange: "#FF8200"
   orange-ink: "#A94F00"
   orange-hover: "#FF9A2F"
@@ -64,7 +66,8 @@ The palette is neutral-led. White and pale gray carry most section surfaces; nav
 The palette uses cool neutral surfaces with navy and orange reserved for brand identity, actions, and emphasis.
 
 ### Primary
-- **SETZ Navy** (#091B49): Wordmark, headings, selected buttons, and keyboard focus outlines.
+- **SETZ Navy** (#091B49): Headings, selected buttons, and keyboard focus outlines.
+- **Logo Navy** (#0B1D4A) and **Logo Gray** (#646464): Embedded colors in the supplied `assets/logo.svg`; retain the asset as-is.
 - **Signal Orange** (#FF8200): Primary action fill, E-mark, and small decorative rules; button hover shifts to #FF9A2F.
 - **Readable Orange** (#A94F00): Text emphasis and interactive link states on light surfaces.
 
@@ -105,6 +108,7 @@ The interface uses square-cornered buttons, fields, panels, and dividers. Thin b
 ## Components
 
 - **Buttons:** Compact, square actions with 50px minimum height and 20px horizontal padding. Orange buttons use navy text; navy buttons use white text. Orange hover lightens to #FF9A2F; `:focus-visible` uses a 3px navy outline with a 3px offset. The header action is a 44px orange variant.
+- **Brand mark:** Use the supplied `assets/logo.svg` wordmark and descriptor in the header, mobile menu, and footer. Preserve its 944:220 aspect ratio and embedded colors; do not recreate it as text or recolor it.
 - **Navigation:** A white 82px desktop header with inline links and a CTA. At 900px it switches to a 70px mobile header with a labelled menu trigger; mobile links have 54px minimum height and divider rules.
 - **Solution tabs:** Numbered rows with discipline icons, labels, and a trailing arrow. Numbers use readable orange; the selected row gains a white field and a deeper orange trailing arrow. At tablet widths, the tabs become a two-column group, then a vertical list on mobile.
 - **Enquiry form:** A white square-cornered panel on a pale neutral section, with visible labels, 48px minimum-height fields, cool gray borders, and a navy focus outline. Errors and submission routing are not represented as a production state in the current prototype.

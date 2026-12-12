@@ -32,12 +32,12 @@ Prospective clients are evaluating SETZ in relation to a building project or ten
 
 ## Brand Commitments
 
-- The existing project uses the name SETZ and contains `assets/logo.svg`; approval status for the logo and other brand materials has not been confirmed.
+- The existing project uses the name SETZ. The user supplied `assets/logo.svg` as the approved wordmark and descriptor asset.
 - No durable voice or other binding brand commitments have been confirmed.
 
 ## Evidence on Hand
 
-- `assets/logo.svg` is present; its approval status is unconfirmed.
+- `assets/logo.svg` is the user supplied SETZ wordmark and descriptor.
 - `index.html`, `css/`, and `js/` contain a vanilla HTML/CSS/JavaScript landing-page draft, not verified company evidence.
 - No approved service descriptions, project imagery, credentials, testimonials, or verified contact details have been identified.
 
