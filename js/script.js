@@ -1,4 +1,4 @@
-// SETZ landing page interactions — plain JavaScript
+﻿// SETZ landing page interactions â€” plain JavaScript
 document.addEventListener("DOMContentLoaded", () => {
   // Draw the Lucide SVG icons from the data-lucide attributes.
   if (window.lucide) window.lucide.createIcons();
@@ -7,18 +7,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const menu = document.getElementById("mobileMenu");
   const openButton = document.getElementById("menuOpen");
   const closeButton = document.getElementById("menuClose");
-  function closeMenu() {
+  const firstMenuLink = menu.querySelector('a[href^="#"]');
+  function closeMenu(restoreFocus = true) {
     menu.hidden = true;
     openButton.setAttribute("aria-expanded", "false");
+    if (restoreFocus) openButton.focus();
   }
   openButton.addEventListener("click", () => {
+    if (!menu.hidden) {
+      closeMenu();
+      return;
+    }
     menu.hidden = false;
     openButton.setAttribute("aria-expanded", "true");
+    firstMenuLink.focus();
   });
   closeButton.addEventListener("click", closeMenu);
-  menu.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("click", event => {
+    if (!menu.hidden && !menu.contains(event.target) && !openButton.contains(event.target)) closeMenu(false);
+  });
+  menu.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener("click", () => closeMenu(false)));
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape" && !menu.hidden) closeMenu();
   });
 
   // Solutions tabs
@@ -50,6 +60,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const panelIntro = document.getElementById("panelIntro");
   const panelScope = document.getElementById("panelScope");
   const panelIcon = document.getElementById("panelIcon");
+  function updateTabOrientation() {
+    const tablet = window.matchMedia("(max-width: 900px) and (min-width: 681px)").matches;
+    document.querySelector(".solution-tabs").setAttribute("aria-orientation", tablet ? "horizontal" : "vertical");
+  }
+  updateTabOrientation();
+  window.addEventListener("resize", updateTabOrientation, { passive: true });
 
   function selectSolution(key) {
     const item = solutionData[key];
@@ -68,15 +84,20 @@ document.addEventListener("DOMContentLoaded", () => {
       li.textContent = text;
       return li;
     }));
+    const selectedTab = document.querySelector(`.solution-tab[data-tab="${key}"]`);
+    document.getElementById("solutionPanel").setAttribute("aria-labelledby", selectedTab.id);
     panelIcon.setAttribute("data-lucide", item.icon);
     if (window.lucide) window.lucide.createIcons();
   }
-  tabs.forEach((tab, index) => {
+  tabs.forEach(tab => {
     tab.addEventListener("click", () => selectSolution(tab.dataset.tab));
     tab.addEventListener("keydown", event => {
-      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      const forward = event.key === "ArrowDown" || event.key === "ArrowRight";
+      const backward = event.key === "ArrowUp" || event.key === "ArrowLeft";
+      if (!forward && !backward) return;
       event.preventDefault();
-      const next = (index + (event.key === "ArrowDown" ? 1 : -1) + tabs.length) % tabs.length;
+      const index = Array.from(tabs).indexOf(tab);
+      const next = (index + (forward ? 1 : -1) + tabs.length) % tabs.length;
       tabs[next].focus();
       selectSolution(tabs[next].dataset.tab);
     });
@@ -110,5 +131,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.getElementById("year").textContent = new Date().getFullYear();
 });
+
