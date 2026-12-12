@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T20:10:33.000Z",
+  "title": "Design System: SETZ",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "mobile-navigation",
+        "value": "0 18px 30px #091b4920",
+        "purpose": "Separates the mobile navigation panel from page content."
+      }
+    ],
+    "breakpoints": [
+      { "name": "wide-content", "value": "1100px" },
+      { "name": "tablet-layout", "value": "900px" },
+      { "name": "mobile-layout", "value": "680px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Orange project action with navy text.",
+      "html": "<a class=\"ds-button-primary\" href=\"#contact\">Discuss a project</a>",
+      "css": ".ds-button-primary { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; background: #FF8200; color: #091B49; font: 700 12px Inter, sans-serif; text-decoration: none; } .ds-button-primary:hover, .ds-button-primary:active { background: #FF9A2F; } .ds-button-primary:focus-visible { outline: 3px solid #FF8200; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navy Action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Square navy action for light surfaces.",
+      "html": "<a class=\"ds-button-navy\" href=\"#contact\">Start a conversation</a>",
+      "css": ".ds-button-navy { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; background: #091B49; color: #FFFFFF; font: 700 12px Inter, sans-serif; text-decoration: none; } .ds-button-navy:hover, .ds-button-navy:active { background: #142B62; } .ds-button-navy:focus-visible { outline: 3px solid #FF8200; outline-offset: 3px; }"
+    },
+    {
+      "name": "Section Navigation",
+      "kind": "nav",
+      "description": "Compact inline links for the desktop header.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#about\">About us</a><a href=\"#solutions\">Solutions</a><a href=\"#contact\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 42px; } .ds-nav a { color: #39445B; font: 600 13px Inter, sans-serif; text-decoration: none; } .ds-nav a:hover, .ds-nav a:active { color: #A94F00; } .ds-nav a:focus-visible { outline: 3px solid #091B49; outline-offset: 3px; }"
+    },
+    {
+      "name": "Solution Tab",
+      "kind": "custom",
+      "description": "Numbered discipline row with a clear selected treatment.",
+      "html": "<button class=\"ds-solution-tab\" aria-selected=\"true\"><span>01</span><b>Mechanical systems</b></button>",
+      "css": ".ds-solution-tab { width: 100%; min-height: 82px; display: flex; align-items: center; gap: 13px; padding: 12px 13px; border: 0; border-bottom: 1px solid #D9DEE7; background: transparent; color: #39445B; text-align: left; font: 600 15px Manrope, sans-serif; } .ds-solution-tab span { color: #A94F00; font: 700 12px Inter, sans-serif; } .ds-solution-tab[aria-selected=\"true\"], .ds-solution-tab:hover, .ds-solution-tab:active { background: #FFFFFF; color: #091B49; } .ds-solution-tab:focus-visible { outline: 3px solid #091B49; outline-offset: 3px; }"
+    },
+    {
+      "name": "Enquiry Field",
+      "kind": "input",
+      "description": "Visible-label field on the white enquiry panel.",
+      "html": "<label class=\"ds-field\">Email address<input type=\"email\" placeholder=\"name@company.com\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; color: #35415A; font: 600 14px Inter, sans-serif; } .ds-field input { min-height: 48px; padding: 12px 13px; border: 1px solid #D7DDE6; border-radius: 0; background: #FBFCFD; color: #091B49; font: 400 15px Inter, sans-serif; } .ds-field input:hover { border-color: #606060; } .ds-field input:focus, .ds-field input:active { outline: 2px solid #091B49; outline-offset: 1px; background: #FFFFFF; } .ds-field input:focus-visible { outline: 2px solid #091B49; outline-offset: 1px; }"
+    },
+    {
+      "name": "FAQ Disclosure",
+      "kind": "custom",
+      "description": "Native disclosure row with a bordered square state marker.",
+      "html": "<details class=\"ds-faq\"><summary>What does turnkey MEP contracting cover?</summary><p>Scope is confirmed against project requirements.</p></details>",
+      "css": ".ds-faq { border-bottom: 1px solid #CDD4DE; } .ds-faq summary { position: relative; padding: 23px 48px 23px 0; color: #091B49; cursor: pointer; list-style: none; font: 700 16px/1.4 Manrope, sans-serif; } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq summary::after { content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #CBD2DD; font: 400 19px Inter, sans-serif; } .ds-faq[open] summary::after { content: '−'; } .ds-faq summary:hover, .ds-faq summary:active { color: #A94F00; } .ds-faq summary:focus-visible { outline: 3px solid #091B49; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Project Brief",
+    "overview": "The interface reads as direct and industrial: clear type hierarchy, measured grids, and restrained technical details support a practical project conversation. Its visual character comes from structure and typography rather than decorative effects. Avoid overly polished luxury styling.\n\nThe palette is neutral-led. White and pale gray carry most section surfaces; navy identifies SETZ and anchors headings, while orange marks the main actions and selected details. A deeper orange is used for text emphasis so it remains legible on light surfaces.",
+    "keyCharacteristics": [
+      "Manrope display typography paired with Inter for body copy and labels.",
+      "A 1240px maximum content width with editorial two-column sections that collapse at smaller widths.",
+      "Square controls, thin dividers, and mostly flat surfaces.",
+      "Gray gradient image placeholders are labelled as placeholders, not project photography."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Accent Rule",
+        "body": "Keep saturated orange on filled actions and small decorative marks; use the deeper orange for text on pale or white surfaces.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use the Project Brief character: direct, industrial, and focused on delivery.",
+      "Do let white and pale gray carry the larger surfaces, using navy for identity and orange for selected actions and emphasis.",
+      "Do preserve the square geometry, thin dividers, and Manrope/Inter pairing when extending the observed system.",
+      "Do keep placeholder imagery visibly identified until approved project assets are available."
+    ],
+    "donts": [
+      "Don't introduce an overly polished luxury aesthetic.",
+      "Don't use large navy fields as the default section treatment.",
+      "Don't present placeholder imagery as SETZ project evidence."
+    ]
+  }
+}

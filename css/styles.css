@@ -17,3 +17,42 @@
 .image-placeholder:after,.corner,.axis{display:none}
 
 
+
+/* Neutral-led surface pass: reserve the SETZ colors for identity, controls, and emphasis. */
+:root{--orange-ink:#A94F00}
+:focus-visible{outline-color:var(--navy)}
+.header-cta{background:var(--orange);color:var(--navy)}
+.header-cta:hover{background:#ff9a2f}
+.hero{background:var(--pale);color:var(--ink)}
+.hero h1,.solutions h2,.contact h2,.contact-aside h3{color:var(--navy)}
+.hero h1 em,.solutions h2 em,.contact h2 em{color:var(--orange-ink)}
+.hero .eyebrow.light,.hero-lede,.hero-footnote,.image-caption{color:#4f5b70}
+.hero .light-link{color:var(--navy)}
+.hero-index{color:#4f5b70}
+.hero-index b{color:var(--orange-ink)}
+.hero-rule{background:var(--line)}
+.solutions{background:var(--pale);color:var(--ink)}
+.solutions .eyebrow.light{color:var(--grey)}
+.solutions-intro,.solutions-note p{color:#4f5b70}
+.solution-tabs{border-color:var(--line)}
+.solution-tab{color:#39445b;border-bottom-color:var(--line)}
+.solution-tab.active{color:var(--navy);background:var(--white)}
+.solution-tab.active svg:last-child{color:var(--orange-ink)}
+.solution-panel{border:1px solid var(--line)}
+.contact{background:var(--pale);color:var(--ink)}
+.contact .eyebrow.light,.contact-aside>small{color:var(--grey)}
+.contact-heading>p,.contact-aside>p,.contact-detail{color:#4f5b70}
+.contact-detail svg{border-color:var(--line);color:var(--orange-ink)}
+.contact-detail b{color:var(--navy)}
+.contact-form{border:1px solid var(--line)}
+.faq{background:var(--white)}
+.footer{background:var(--pale);color:var(--ink)}
+.footer .light-brand{color:var(--navy)}
+.footer-main>div:first-child p{color:#4f5b70}
+.footer-links small{color:var(--grey)}
+.footer-links a,.footer-links p{color:#39445b}
+.footer-bottom{border-top-color:var(--line);color:#4f5b70}
+.footer-bottom a{color:var(--navy)}
+.desktop-nav a:hover,.footer a:hover{color:var(--orange-ink)}
+.faq-list summary:hover,.faq-list summary:active{color:var(--orange-ink)}
+.solution-tab>span,.panel-copy>svg{color:var(--orange-ink)}
