@@ -6,11 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // Mobile navigation
   const menu = document.getElementById("mobileMenu");
   const openButton = document.getElementById("menuOpen");
-  const closeButton = document.getElementById("menuClose");
   const firstMenuLink = menu.querySelector('a[href^="#"]');
   function closeMenu(restoreFocus = true) {
     menu.hidden = true;
     openButton.setAttribute("aria-expanded", "false");
+    openButton.setAttribute("aria-label", "Open menu");
+    openButton.querySelector("[data-lucide]").setAttribute("data-lucide", "menu");
+    if (window.lucide) window.lucide.createIcons();
     if (restoreFocus) openButton.focus();
   }
   openButton.addEventListener("click", () => {
@@ -20,9 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     menu.hidden = false;
     openButton.setAttribute("aria-expanded", "true");
+    openButton.setAttribute("aria-label", "Close menu");
+    openButton.querySelector("[data-lucide]").setAttribute("data-lucide", "x");
+    if (window.lucide) window.lucide.createIcons();
     firstMenuLink.focus();
   });
-  closeButton.addEventListener("click", closeMenu);
   document.addEventListener("click", event => {
     if (!menu.hidden && !menu.contains(event.target) && !openButton.contains(event.target)) closeMenu(false);
   });

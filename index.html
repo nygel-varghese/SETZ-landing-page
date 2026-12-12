@@ -21,10 +21,9 @@
         <a href="#about">About us</a><a href="#solutions">Solutions</a><a href="#contact">Contact</a>
       </nav>
       <a class="header-cta" href="#contact">Discuss a project <i data-lucide="arrow-up-right"></i></a>
-      <button class="mobile-menu-trigger" id="menuOpen" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu" aria-hidden="true"></i><span>Menu</span></button>
+      <button class="mobile-menu-trigger" id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu" aria-hidden="true"></i></button>
     </div>
     <div class="mobile-menu" id="mobileMenu" hidden>
-      <div class="mobile-menu-head"><img class="brand-logo" src="assets/logo.svg" alt="SETZ, Integrated MEP Contracting"><button id="menuClose" aria-label="Close menu"><i data-lucide="x" aria-hidden="true"></i></button></div>
       <nav aria-label="Mobile navigation"><a href="#about">About us <i data-lucide="arrow-up-right"></i></a><a href="#solutions">Solutions <i data-lucide="arrow-up-right"></i></a><a href="#contact">Contact <i data-lucide="arrow-up-right"></i></a></nav>
       <a class="button orange full" href="#contact">Discuss a project <i data-lucide="arrow-up-right"></i></a>
     </div>
@@ -34,18 +33,18 @@
     <section class="hero" id="top">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <div class="eyebrow light"><span class="e-mark"><i></i><i></i><i></i></span>INTEGRATED TURNKEY MEP CONTRACTING</div>
-          <h1>Engineering the systems that make <em>buildings work.</em></h1>
-          <p class="hero-lede">Integrated mechanical, electrical and plumbing solutions — coordinated from planning through execution and handover.</p>
-          <div class="hero-actions"><a class="button orange" href="#contact">Discuss your project <i data-lucide="arrow-up-right"></i></a><a class="text-link light-link" href="#solutions">Explore our solutions <i data-lucide="arrow-right"></i></a></div>
-          <div class="hero-footnote"><span></span>A coordinated approach to MEP delivery</div>
+          <h1>Turnkey MEP contracting for <em>UAE projects.</em></h1>
+          <p class="hero-lede">For developers and building owners with a project or tender to discuss.</p>
         </div>
-        <div class="hero-visual">
-          <div class="image-placeholder hero-image"><span class="corner tl"></span><span class="corner br"></span><span class="axis a1"></span><span class="axis a2"></span><div class="placeholder-copy"><small>SETZ / VISUAL ASSET</small><strong>FEATURE PROJECT IMAGE</strong><span>Plant room / building services installation</span></div></div>
-          <div class="image-caption"><span>01 / PROJECT FEATURE</span><span>IMAGE PLACEHOLDER</span></div>
-        </div>
-        <div class="hero-index">SETZ <b>—</b> MEP / 01</div>
-      </div><div class="hero-rule"><span></span></div>
+        <form class="hero-lead-form" id="heroLeadForm">
+          <label for="heroName">Name</label>
+          <input id="heroName" name="name" autocomplete="name" required>
+          <label for="heroEmail">Business email</label>
+          <input id="heroEmail" name="email" type="email" autocomplete="email" required>
+          <button class="button orange" type="submit">Contact our sales engineer <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+          <p class="hero-form-feedback" id="heroFormFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
 
     <section class="section about" id="about">
