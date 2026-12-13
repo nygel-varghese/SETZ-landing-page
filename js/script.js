@@ -127,32 +127,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Prototype enquiry form: validate and copy, but do not transmit.
+  // Validate the enquiry form without submitting until an endpoint is configured.
   const form = document.getElementById("enquiryForm");
   const feedback = document.getElementById("formFeedback");
-  const copyButton = document.getElementById("copyButton");
-  form.addEventListener("submit", async event => {
+  form.addEventListener("submit", event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const message = [
-      "SETZ project enquiry",
-      `Name: ${data.get("name")}`,
-      `Company: ${data.get("company") || ""}`,
-      `Email: ${data.get("email")}`,
-      `Phone: ${data.get("phone") || ""}`,
-      "",
-      "Project details:",
-      data.get("message")
-    ].join("\n");
-    try {
-      await navigator.clipboard.writeText(message);
-      feedback.textContent = "Enquiry copied. You can now paste it into your email or project communication.";
-      copyButton.innerHTML = 'Copied <i data-lucide="check"></i>';
-      if (window.lucide) window.lucide.createIcons();
-    } catch {
-      feedback.textContent = "Copy is unavailable in this browser. Please select and copy your enquiry details.";
-    }
+    feedback.textContent = "Form submission isn't connected yet.";
   });
 
 });

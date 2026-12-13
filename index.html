@@ -103,15 +103,27 @@
 
     <section class="section contact" id="contact">
       <div class="container">
-        <div class="contact-heading"><div class="eyebrow light"><span class="e-mark"><i></i><i></i><i></i></span>CONTACT SETZ</div><h2>Let's discuss the <em>project requirements.</em></h2><p>Share a few details about your project. We'll use them to understand the scope of your enquiry.</p></div>
+        <div class="contact-heading">
+          <h2>Start a conversation about your <em>project requirements.</em></h2>
+        </div>
         <div class="contact-grid">
-          <aside class="contact-aside"><span class="orange-rule"></span><small>START A CONVERSATION</small><h3>Integrated MEP starts with a clear brief.</h3><p>For project enquiries, tender invitations or discussions about MEP scope, use the enquiry form.</p><div class="contact-detail"><i data-lucide="mail"></i><span>Official contact details<br><b>To be supplied and verified</b></span></div><div class="contact-detail"><i data-lucide="map-pin"></i><span>Office location<br><b>To be supplied and verified</b></span></div></aside>
+          <aside class="contact-aside">
+            <span class="orange-rule"></span>
+            <h3>Integrated MEP starts with a clear brief.</h3>
+            <p>For project inquiries, tender invitations or discussions about MEP scope, use this form.</p>
+          </aside>
           <form class="contact-form" id="enquiryForm">
-            <div class="form-title"><span>PROJECT ENQUIRY</span><span>01 — 05</span></div>
-            <div class="form-row"><label>Your name<input name="name" placeholder="Name" autocomplete="name" required></label><label>Company<input name="company" placeholder="Company name" autocomplete="organization"></label></div>
-            <div class="form-row"><label>Email address<input name="email" type="email" placeholder="name@company.com" autocomplete="email" required></label><label>Phone number<input name="phone" placeholder="Phone (optional)" autocomplete="tel"></label></div>
-            <label>Tell us about your project<textarea name="message" rows="4" placeholder="Project type, location, stage and MEP requirements…" required></textarea></label>
-            <div class="form-footer"><p>This prototype copies your enquiry details to your clipboard. No enquiry is sent. Verified SETZ contact routing is required before launch.</p><button class="button orange" type="submit" id="copyButton">Copy enquiry <i data-lucide="copy" aria-hidden="true"></i></button></div>
+            <div class="form-title"><span>INQUIRY</span></div>
+            <div class="form-row">
+              <label><span>Your name <span class="required-mark" aria-hidden="true">*</span></span><input name="name" placeholder="Name" autocomplete="name" required></label>
+              <label><span>Company <span class="required-mark" aria-hidden="true">*</span></span><input name="company" placeholder="Company name" autocomplete="organization" required></label>
+            </div>
+            <div class="form-row">
+              <label><span>Email address <span class="required-mark" aria-hidden="true">*</span></span><input name="email" type="email" placeholder="name@company.com" autocomplete="email" required></label>
+              <label><span>Phone number <span class="required-mark" aria-hidden="true">*</span></span><input name="phone" placeholder="Phone number" autocomplete="tel" required></label>
+            </div>
+            <label>Tell us about your project (optional)<textarea name="message" rows="4" placeholder="Project type, location, stage and MEP requirements…"></textarea></label>
+            <div class="form-footer"><button class="button orange" type="submit">Submit <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
             <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -119,7 +131,22 @@
     </section>
   </main>
 
-  <footer class="footer"><div class="container"><div class="footer-main"><div><a class="brand" href="#top" aria-label="SETZ home"><img class="brand-logo" src="assets/logo.svg" alt=""></a><p>Integrated turnkey MEP contracting.</p></div><div class="footer-links"><small>EXPLORE</small><a href="#about">About us</a><a href="#solutions">Solutions</a><a href="#contact">Contact</a></div><div class="footer-links"><small>CAPABILITIES</small><a href="#solutions">Mechanical</a><a href="#solutions">Electrical</a><a href="#solutions">Public health & plumbing</a></div><div class="footer-links"><small>CONTACT</small><p>Official contact details<br>to be supplied</p><a href="#contact">Make an enquiry ↗</a></div></div><div class="footer-bottom"><span>Integrated MEP contracting</span><a href="#top">Back to top ↑</a></div></div></footer>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-combined">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="SETZ home"><img class="brand-logo" src="assets/logo.svg" alt=""></a>
+          <p>Integrated turnkey MEP contracting.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#about">About us</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <p class="footer-copyright">&copy; 2026 SETZ. All rights reserved.</p>
+    </div>
+  </footer>
 </body>
 </html>
 
