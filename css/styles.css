@@ -162,3 +162,15 @@
 .whatsapp-float:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 @media(max-width:680px){.whatsapp-float{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:60px;height:60px}.whatsapp-float svg{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.whatsapp-float{transition:none}}
+:focus-visible{outline-color:var(--orange)}
+.contact-form input:focus,.contact-form textarea:focus,.hero-lead-form input:focus,.hero-lead-control:focus-within{outline-color:var(--orange)}
+.mobile-menu-trigger[aria-expanded="true"]{border-color:var(--orange)}
+.desktop-nav{gap:24px;margin-right:28px}
+.desktop-nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px}
+.desktop-nav a.home-link{min-height:40px;padding:0 12px;border:1px solid var(--orange);color:var(--navy)}
+.header-cta{height:40px;min-height:40px;padding:0 14px;gap:10px;font-size:13px}
+.mobile-menu nav a.home-link{min-height:54px;padding:12px;border:1px solid var(--orange)}
+.mobile-menu>.button{min-height:54px}
+.contact.section{padding-bottom:64px}
+@media(max-width:900px){.contact.section{padding-bottom:52px}}
+@media(max-width:680px){.contact.section{padding-bottom:40px}}
