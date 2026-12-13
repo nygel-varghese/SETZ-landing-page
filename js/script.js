@@ -46,29 +46,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Solutions tabs
   const solutionData = {
-    mechanical: {
-      number: "01", title: "Mechanical systems", icon: "wind",
-      intro: "Mechanical services planned and coordinated as part of the wider building environment.",
-      scope: ["HVAC systems", "Ventilation and air distribution", "Mechanical plant and equipment", "Testing and commissioning"]
+    turnkey: {
+      title: "Turnkey MEP contracting", icon: "workflow",
+      intro: "End-to-end MEP delivery covering engineering, procurement, installation, commissioning and handover.",
+      scope: ["Complete MEP project execution", "Multidisciplinary design and technical coordination", "Equipment and materials procurement", "Site installation and construction management", "Quality, HSE, testing and commissioning", "Project documentation and handover"]
     },
     electrical: {
-      number: "02", title: "Electrical systems", icon: "zap",
-      intro: "Electrical infrastructure integrated with building requirements, operational needs and project interfaces.",
-      scope: ["Power distribution", "Lighting systems", "Containment and cabling", "Testing and commissioning"]
+      title: "Electrical systems", icon: "zap",
+      intro: "Reliable, safe and energy-efficient electrical infrastructure for modern buildings.",
+      scope: ["LV power distribution and switchgear", "Electrical panels and control systems", "Lighting and lighting controls", "Power and small power installations", "Cable management systems", "Earthing and lightning protection"]
+    },
+    mechanical: {
+      title: "Mechanical & HVAC systems", icon: "wind",
+      intro: "High-performance HVAC solutions focused on indoor comfort, energy efficiency and reliability.",
+      scope: ["Air conditioning and ventilation", "Chilled water systems", "DX and VRF/VRV systems", "Ductwork and air distribution", "Mechanical ventilation and exhaust", "HVAC equipment installation"]
     },
     plumbing: {
-      number: "03", title: "Public health and plumbing", icon: "droplets",
-      intro: "Water services and drainage coordinated with the building layout and other MEP disciplines.",
-      scope: ["Water supply systems", "Drainage and sanitary systems", "Pumps and associated equipment", "Installation and testing"]
+      title: "Plumbing & public health systems", icon: "droplets",
+      intro: "Reliable water supply, drainage and sanitary systems designed for hygiene and long-term performance.",
+      scope: ["Domestic water supply and distribution", "Hot and cold water systems", "Drainage and wastewater systems", "Water storage and pumping", "Sanitary installations", "Water heating systems"]
     },
-    integrated: {
-      number: "04", title: "Integrated MEP delivery", icon: "workflow",
-      intro: "A coordinated approach to scope, interfaces and execution across the MEP package.",
-      scope: ["MEP coordination", "Procurement and installation", "Quality and safety processes", "Handover and close-out"]
+    intelligent: {
+      title: "ELV, BMS & intelligent building systems", icon: "network",
+      intro: "Integrated building technologies enhancing connectivity, automation, control and energy efficiency.",
+      scope: ["Building Management Systems (BMS)", "Building automation and controls", "Structured cabling and data networks", "CCTV and access control", "Energy monitoring and management", "Smart building solutions"]
+    },
+    engineering: {
+      title: "Engineering & technical solutions", icon: "drafting-compass",
+      intro: "Engineering and coordination services ensuring technical compliance, efficiency and system performance.",
+      scope: ["MEP engineering and design coordination", "Shop drawings and technical documentation", "Value engineering and optimization", "Technical procurement and material coordination", "Testing and commissioning", "As-built documentation and handover"]
     }
   };
   const tabs = document.querySelectorAll(".solution-tab");
-  const panelNumber = document.getElementById("panelNumber");
   const panelTitle = document.getElementById("panelTitle");
   const panelIntro = document.getElementById("panelIntro");
   const panelScope = document.getElementById("panelScope");
@@ -89,7 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
       tab.setAttribute("aria-selected", String(selected));
       tab.setAttribute("tabindex", selected ? "0" : "-1");
     });
-    panelNumber.textContent = `DISCIPLINE / ${item.number}`;
     panelTitle.textContent = item.title;
     panelIntro.textContent = item.intro;
     panelScope.replaceChildren(...item.scope.map(text => {
@@ -99,7 +107,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
     const selectedTab = document.querySelector(`.solution-tab[data-tab="${key}"]`);
     document.getElementById("solutionPanel").setAttribute("aria-labelledby", selectedTab.id);
-    panelIcon.setAttribute("data-lucide", item.icon);
+    const icon = document.createElement("i");
+    icon.setAttribute("data-lucide", item.icon);
+    icon.setAttribute("aria-hidden", "true");
+    panelIcon.replaceChildren(icon);
     if (window.lucide) window.lucide.createIcons();
   }
   tabs.forEach(tab => {

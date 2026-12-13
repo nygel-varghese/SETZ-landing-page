@@ -123,3 +123,20 @@
 .principle p{max-width:34ch;margin:0;color:var(--grey);font-size:14px;line-height:1.5}
 @media(max-width:900px){.about.section{padding:58px 0 64px}.about-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:28px}.about h2{font-size:clamp(34px,4.4vw,44px)}.principle{min-height:180px;padding:18px}.principle p{font-size:13px}}
 @media(max-width:680px){.about.section{padding:46px 0 52px}.about-grid{grid-template-columns:1fr;gap:22px}.about-copy{align-self:auto}.about h2{font-size:36px;margin-bottom:12px}.about .intro{max-width:42ch;font-size:16px}.principles{grid-template-columns:1fr;grid-template-rows:none}.principle,.principle:nth-child(2n),.principle:nth-child(n+3){min-height:0;padding:16px 0;border:0}.principle small{margin-bottom:7px}.principle h3{font-size:18px;margin-bottom:5px}.principle p{max-width:54ch;font-size:14px;line-height:1.5}}
+
+/* Solutions: remove the tab number slot and its now-unused heading offset. */
+.solutions-top h2{margin:0}
+.solution-tab{grid-template-columns:28px minmax(0,1fr) 20px}
+.solution-tab{transition:background-color .18s ease,color .18s ease}
+.solution-tab:hover:not(.active){color:var(--navy);background:rgba(255,130,0,.16)}
+.solution-tab svg:last-child{transition:transform .18s ease}
+.solution-tab:hover svg:last-child{transform:translate(3px,-3px)}
+.solution-tab:hover:not(.active) svg:last-child{color:var(--navy);opacity:1}
+.panel-icon{display:block;width:30px;height:30px;color:var(--orange-ink)}
+.panel-icon svg{display:block;width:30px;height:30px;stroke-width:1.8}
+.faq-list{padding-top:10px}
+.faq-list summary{transition:background-color .18s ease,color .18s ease}
+.faq-list summary:hover{background:var(--pale)}
+.faq-list summary:hover:after{border-color:var(--orange-ink);color:var(--orange-ink)}
+.faq-list summary:after{transition:border-color .18s ease,color .18s ease}
+@media(prefers-reduced-motion:reduce){.solution-tab,.solution-tab svg:last-child,.faq-list summary,.faq-list summary:after{transition:none}}
