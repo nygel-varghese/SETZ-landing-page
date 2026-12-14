@@ -3,46 +3,39 @@ document.addEventListener("DOMContentLoaded", () => {
   // Draw the Lucide SVG icons from the data-lucide attributes.
   if (window.lucide) window.lucide.createIcons();
 
-  // Mobile navigation
-  const menu = document.getElementById("mobileMenu");
-  const openButton = document.getElementById("menuOpen");
-  const firstMenuLink = menu.querySelector('a[href^="#"]');
-  function closeMenu(restoreFocus = true) {
-    menu.hidden = true;
-    openButton.setAttribute("aria-expanded", "false");
-    openButton.setAttribute("aria-label", "Open menu");
-    openButton.querySelector("[data-lucide]").setAttribute("data-lucide", "menu");
-    if (window.lucide) window.lucide.createIcons();
-    if (restoreFocus) openButton.focus();
+  // Keep the current section visible in the compact mobile navigation.
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav a[href^="#"]');
+  const observedSections = Array.from(mobileNavLinks, link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  function setCurrentMobileSection(sectionId) {
+    mobileNavLinks.forEach(link => {
+      if (link.hash === `#${sectionId}`) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
   }
-  openButton.addEventListener("click", () => {
-    if (!menu.hidden) {
-      closeMenu();
-      return;
-    }
-    menu.hidden = false;
-    openButton.setAttribute("aria-expanded", "true");
-    openButton.setAttribute("aria-label", "Close menu");
-    openButton.querySelector("[data-lucide]").setAttribute("data-lucide", "x");
-    if (window.lucide) window.lucide.createIcons();
-    firstMenuLink.focus();
-  });
-  document.addEventListener("click", event => {
-    if (!menu.hidden && !menu.contains(event.target) && !openButton.contains(event.target)) closeMenu(false);
-  });
-  menu.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener("click", () => closeMenu(false)));
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !menu.hidden) closeMenu();
-  });
+  if (mobileNavLinks.length) {
+    const updateCurrentSection = () => {
+      const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height || 0;
+      const pageTop = observedSections[0]?.getBoundingClientRect().top ?? 0;
+      const activeSection = observedSections.find(section => section.getBoundingClientRect().bottom > headerHeight + 24);
+      if (window.scrollY < 80 || pageTop > headerHeight + 24) mobileNavLinks.forEach(link => link.removeAttribute("aria-current"));
+      else if (activeSection) setCurrentMobileSection(activeSection.id);
+      else mobileNavLinks.forEach(link => link.removeAttribute("aria-current"));
+    };
+    window.addEventListener("scroll", updateCurrentSection, { passive: true });
+    window.addEventListener("pageshow", updateCurrentSection);
+    window.addEventListener("resize", updateCurrentSection, { passive: true });
+    updateCurrentSection();
+  }
 
-  // Keep the hero callback form from submitting to the current page until a destination is configured.
-  const heroForm = document.getElementById("heroLeadForm");
-  const heroFormFeedback = document.getElementById("heroFormFeedback");
-  heroForm.addEventListener("submit", event => {
-    event.preventDefault();
-    if (!heroForm.reportValidity()) return;
-    heroFormFeedback.textContent = "Callback requests are not connected yet. Please use the project enquiry form below.";
-  });
+  // The floating return link appears only once the visitor has moved down the page.
+  const backToTop = document.querySelector(".back-to-top");
+  function updateBackToTop() {
+    if (!backToTop) return;
+    backToTop.classList.toggle("is-visible", window.scrollY > 320);
+  }
+  updateBackToTop();
+  window.addEventListener("scroll", updateBackToTop, { passive: true });
+  window.addEventListener("pageshow", updateBackToTop);
 
   // Solutions tabs
   const solutionData = {
