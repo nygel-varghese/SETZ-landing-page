@@ -140,6 +140,9 @@
 @media(max-width:680px){.solution-tab{padding-inline:14px}.solution-tab.active{padding-left:14px}.faq-list summary{padding:18px 58px 18px 14px}.faq-list summary:after{right:10px}.faq-list details p{margin:0 54px 20px 14px}}
 @media(prefers-reduced-motion:reduce){.solution-tab,.solution-tab svg:last-child,.faq-list summary,.faq-list summary:after{transition:none}}
 .contact h2{margin-top:0}
+.form-feedback.is-error{color:#9d2b2b}
+.contact-form button:disabled{cursor:wait;opacity:.7}
+.h-captcha{margin-bottom:18px}
 .orange-rule{margin-bottom:18px}
 .contact-aside h3{margin-top:0}
 .form-footer{justify-content:flex-end}

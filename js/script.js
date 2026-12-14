@@ -120,13 +120,49 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Validate the enquiry form without submitting until an endpoint is configured.
+  // Send enquiries to W3Forms without navigating away from the landing page.
   const form = document.getElementById("enquiryForm");
   const feedback = document.getElementById("formFeedback");
-  form.addEventListener("submit", event => {
+  const submitButton = form.querySelector('button[type="submit"]');
+  form.addEventListener("submit", async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    feedback.textContent = "Form submission isn't connected yet.";
+
+    const captchaToken = form.querySelector('textarea[name="h-captcha-response"]')?.value;
+    if (!captchaToken) {
+      feedback.classList.add("is-error");
+      feedback.textContent = "Please complete the security check before submitting.";
+      return;
+    }
+
+    submitButton.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    feedback.classList.remove("is-error");
+    feedback.textContent = "Sending your inquiry…";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form)
+      });
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || result?.success !== true) {
+        throw new Error(result?.message || result?.body?.message || result?.error || "We couldn't send your inquiry. Please try again.");
+      }
+
+      feedback.textContent = result?.message || result?.body?.message || "Thank you. Your inquiry has been sent.";
+      form.reset();
+    } catch (error) {
+      feedback.classList.add("is-error");
+      feedback.textContent = error instanceof TypeError
+        ? "We couldn't connect. Check your connection and try again."
+        : error.message || "We couldn't send your inquiry. Please try again.";
+    } finally {
+      submitButton.disabled = false;
+      form.removeAttribute("aria-busy");
+    }
   });
 
 });
