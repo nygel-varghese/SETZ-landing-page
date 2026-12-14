@@ -97,10 +97,11 @@
 
 .hero-inner{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:clamp(44px,6vw,84px);align-items:center;min-height:500px;padding:48px 0}
 .hero-copy{max-width:700px}
-.hero-image-panel{display:grid;place-items:center;min-width:0;min-height:404px;margin:0;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#dde3eb,#f0f2f5 46%,#cad3df)}
-.hero-image-panel img{display:block;width:122%;height:auto;max-width:none;transform:translate(4%,-1%)}
-@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:32px;min-height:0;padding:var(--hero-space-top,54px) 0 var(--hero-space-bottom,60px)}.hero-image-panel{min-height:330px}}
-@media(max-width:680px){.hero-inner{--hero-space-top:48px;--hero-space-bottom:56px;min-height:0;padding:var(--hero-space-top) 0 var(--hero-space-bottom);gap:28px}.hero-image-panel{min-height:250px}}
+.hero-image-panel{position:relative;display:block;min-width:0;height:404px;margin:0;overflow:hidden;border:1px solid #ffffff30;background:#27334c}
+.hero-image-panel img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;max-width:none}
+.hero-image-overlay{position:absolute;inset:0;background:linear-gradient(115deg,rgba(9,27,73,.16),rgba(9,27,73,.04) 48%,rgba(9,27,73,.22));pointer-events:none}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:32px;min-height:0;padding:var(--hero-space-top,54px) 0 var(--hero-space-bottom,60px)}.hero-image-panel{height:330px}}
+@media(max-width:680px){.hero-inner{--hero-space-top:48px;--hero-space-bottom:56px;min-height:0;padding:var(--hero-space-top) 0 var(--hero-space-bottom);gap:28px}.hero-image-panel{height:250px}.hero-image-panel img{object-position:center 45%}}
 
 /* About section: place the principles beside the qualifier in a compact grid. */
 .about.section{padding:var(--space-section-compact) 0}
@@ -176,6 +177,8 @@
 @media(prefers-reduced-motion:reduce){.whatsapp-float{transition:none}.back-to-top,.back-to-top svg{transition:none}.back-to-top{transform:none}.back-to-top:hover svg,.back-to-top:active svg{transform:none}}
 :focus-visible{outline-color:var(--orange)}
 .contact-form input:focus,.contact-form textarea:focus,.hero-lead-form input:focus,.hero-lead-control:focus-within{outline-color:var(--orange)}
+.solution-image{height:275px;min-height:0;align-self:start}.solution-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center}.solution-image img[hidden]{display:none}
+@media(max-width:1100px){.solution-image{height:190px}}
 .desktop-nav{gap:24px;margin-right:28px}
 .desktop-nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px}
 .desktop-nav a.home-link{min-height:40px;padding:0 12px;border:1px solid var(--orange);color:var(--navy)}

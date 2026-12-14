@@ -40,32 +40,32 @@ document.addEventListener("DOMContentLoaded", () => {
   // Solutions tabs
   const solutionData = {
     turnkey: {
-      title: "Turnkey MEP contracting", icon: "workflow",
+      title: "Turnkey MEP contracting", icon: "workflow", image: "assets/turnkey-mep.jpg",
       intro: "End-to-end MEP delivery covering engineering, procurement, installation, commissioning and handover.",
       scope: ["Complete MEP project execution", "Multidisciplinary design and technical coordination", "Equipment and materials procurement", "Site installation and construction management", "Quality, HSE, testing and commissioning", "Project documentation and handover"]
     },
     electrical: {
-      title: "Electrical systems", icon: "zap",
+      title: "Electrical systems", icon: "zap", image: "assets/electrical-systems.jpg",
       intro: "Reliable, safe and energy-efficient electrical infrastructure for modern buildings.",
       scope: ["LV power distribution and switchgear", "Electrical panels and control systems", "Lighting and lighting controls", "Power and small power installations", "Cable management systems", "Earthing and lightning protection"]
     },
     mechanical: {
-      title: "Mechanical & HVAC systems", icon: "wind",
+      title: "Mechanical & HVAC systems", icon: "wind", image: "assets/mechanical-hvac.jpg",
       intro: "High-performance HVAC solutions focused on indoor comfort, energy efficiency and reliability.",
       scope: ["Air conditioning and ventilation", "Chilled water systems", "DX and VRF/VRV systems", "Ductwork and air distribution", "Mechanical ventilation and exhaust", "HVAC equipment installation"]
     },
     plumbing: {
-      title: "Plumbing & public health systems", icon: "droplets",
+      title: "Plumbing & public health systems", icon: "droplets", image: "assets/plumbing-public-health.jpg",
       intro: "Reliable water supply, drainage and sanitary systems designed for hygiene and long-term performance.",
       scope: ["Domestic water supply and distribution", "Hot and cold water systems", "Drainage and wastewater systems", "Water storage and pumping", "Sanitary installations", "Water heating systems"]
     },
     intelligent: {
-      title: "ELV, BMS & intelligent building systems", icon: "network",
+      title: "ELV, BMS & intelligent building systems", icon: "network", image: "assets/electrical-systems.jpg",
       intro: "Integrated building technologies enhancing connectivity, automation, control and energy efficiency.",
       scope: ["Building Management Systems (BMS)", "Building automation and controls", "Structured cabling and data networks", "CCTV and access control", "Energy monitoring and management", "Smart building solutions"]
     },
     engineering: {
-      title: "Engineering & technical solutions", icon: "drafting-compass",
+      title: "Engineering & technical solutions", icon: "drafting-compass", image: "assets/engineering-solutions.jpg",
       intro: "Engineering and coordination services ensuring technical compliance, efficiency and system performance.",
       scope: ["MEP engineering and design coordination", "Shop drawings and technical documentation", "Value engineering and optimization", "Technical procurement and material coordination", "Testing and commissioning", "As-built documentation and handover"]
     }
@@ -75,6 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const panelIntro = document.getElementById("panelIntro");
   const panelScope = document.getElementById("panelScope");
   const panelIcon = document.getElementById("panelIcon");
+  const solutionImage = document.getElementById("solutionImage");
   function updateTabOrientation() {
     const tablet = window.matchMedia("(max-width: 900px) and (min-width: 681px)").matches;
     document.querySelector(".solution-tabs").setAttribute("aria-orientation", tablet ? "horizontal" : "vertical");
@@ -93,6 +94,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     panelTitle.textContent = item.title;
     panelIntro.textContent = item.intro;
+    if (item.image) {
+      solutionImage.src = item.image;
+      solutionImage.hidden = false;
+    } else {
+      solutionImage.removeAttribute("src");
+      solutionImage.hidden = true;
+    }
     panelScope.replaceChildren(...item.scope.map(text => {
       const li = document.createElement("li");
       li.textContent = text;
