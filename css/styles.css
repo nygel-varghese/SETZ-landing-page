@@ -89,24 +89,15 @@
 .hero-lead-form .hero-lead-control .button{width:auto;min-height:54px;flex:0 0 auto;margin:0;padding:0 18px;border:0;white-space:nowrap}
 @media(max-width:380px){.hero-lead-control{flex-direction:column}.hero-lead-control input{min-height:50px}.hero-lead-form .hero-lead-control .button{width:100%;min-height:50px}}
 
-/* Bolder hero: let the supplied CAD linework carry the visual depth. */
 .hero-inner{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(44px,6vw,84px);align-items:center;min-height:500px;padding:48px 0}
 .hero-copy{max-width:700px}
-.hero-cad-visual{position:relative;display:grid;place-items:center;min-height:404px;margin:0;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#dde3eb,#f0f2f5 46%,#cad3df)}
-.hero-cad-visual img{display:block;width:122%;height:auto;max-width:none;transform:translate(4%,-1%)}
-.hero-cad-visual figcaption{position:absolute;right:14px;bottom:12px;padding:4px 7px;background:#f3f5f8e8;color:#39445b;font:600 11px/1.4 var(--body);letter-spacing:.04em}
-@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:32px;min-height:auto;padding:54px 0 60px}.hero-copy{max-width:720px}.hero-visual{width:100%}.hero-cad-visual{min-height:330px}.hero-cad-visual img{width:112%}}
-@media(max-width:680px){.hero-inner{gap:26px;padding:40px 0 48px}.hero h1{font-size:clamp(40px,10vw,52px)}.hero-cad-visual{min-height:250px}.hero-cad-visual img{width:125%}.hero-cad-visual figcaption{right:8px;bottom:8px;font-size:10px}}
 
-/* Extend the CAD linework into the hero as a low-contrast technical layer. */
-.hero-inner{position:relative;isolation:isolate;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:clamp(44px,6vw,84px);min-height:500px;padding:48px 0}
-.hero-copy{position:relative;z-index:2}
-.hero-image-panel{position:relative;z-index:1;display:grid;place-items:center;min-width:0;min-height:404px;margin:0;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#dde3eb,#f0f2f5 46%,#cad3df)}
+.hero-inner{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:clamp(44px,6vw,84px);align-items:center;min-height:500px;padding:48px 0}
+.hero-copy{max-width:700px}
+.hero-image-panel{display:grid;place-items:center;min-width:0;min-height:404px;margin:0;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#dde3eb,#f0f2f5 46%,#cad3df)}
 .hero-image-panel img{display:block;width:122%;height:auto;max-width:none;transform:translate(4%,-1%)}
-.hero-cad-visual{position:absolute;z-index:0;top:-40px;right:-100px;width:min(1360px,94vw);aspect-ratio:1786 / 881;min-height:0;display:block;margin:0;overflow:visible;border:0;background:none;opacity:.34;pointer-events:none}
-.hero-cad-visual img{display:block;width:100%;height:100%;max-width:none;object-fit:contain;transform:none;filter:brightness(0) invert(1)}
-@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:32px;min-height:0;padding:var(--hero-space-top,54px) 0 var(--hero-space-bottom,60px)}.hero-image-panel{min-height:330px}.hero-cad-visual{top:-28px;right:-15vw;width:min(1000px,105vw);opacity:.29}}
-@media(max-width:680px){.hero-inner{--hero-space-top:48px;--hero-space-bottom:56px;min-height:0;padding:var(--hero-space-top) 0 var(--hero-space-bottom);gap:28px}.hero-image-panel{min-height:250px}.hero-cad-visual{top:158px;right:-40vw;width:140vw;opacity:.24}}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:32px;min-height:0;padding:var(--hero-space-top,54px) 0 var(--hero-space-bottom,60px)}.hero-image-panel{min-height:330px}}
+@media(max-width:680px){.hero-inner{--hero-space-top:48px;--hero-space-bottom:56px;min-height:0;padding:var(--hero-space-top) 0 var(--hero-space-bottom);gap:28px}.hero-image-panel{min-height:250px}}
 
 /* About section: place the principles beside the qualifier in a compact grid. */
 .about.section{padding:var(--space-section-compact) 0}
