@@ -128,6 +128,71 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Mobile uses native disclosure rows so each solution opens inline with its own image.
+  const mobileAccordion = document.getElementById("solutionsAccordion");
+  if (mobileAccordion) {
+    Object.entries(solutionData).forEach(([key, item], index) => {
+      const details = document.createElement("details");
+      details.className = "solution-accordion-item";
+      details.dataset.tab = key;
+      if (index === 0) details.open = true;
+
+      const summary = document.createElement("summary");
+      summary.className = "solution-accordion-heading";
+      const icon = document.createElement("i");
+      icon.setAttribute("data-lucide", item.icon);
+      icon.setAttribute("aria-hidden", "true");
+      const title = document.createElement("span");
+      title.textContent = item.title;
+      const chevron = document.createElement("i");
+      chevron.setAttribute("data-lucide", "plus");
+      chevron.setAttribute("aria-hidden", "true");
+      summary.append(icon, title, chevron);
+
+      const panel = document.createElement("div");
+      panel.className = "solution-accordion-panel";
+      const copy = document.createElement("div");
+      copy.className = "panel-copy";
+      const intro = document.createElement("p");
+      intro.textContent = item.intro;
+      const scope = document.createElement("ul");
+      item.scope.forEach(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        scope.append(li);
+      });
+      copy.append(intro, scope);
+
+      const imageFrame = document.createElement("div");
+      imageFrame.className = "image-placeholder solution-image";
+      imageFrame.setAttribute("aria-hidden", "true");
+      const image = document.createElement("img");
+      image.src = item.image;
+      image.alt = "";
+      image.loading = "lazy";
+      imageFrame.append(image);
+      panel.append(copy, imageFrame);
+      details.append(summary, panel);
+      mobileAccordion.append(details);
+
+      details.addEventListener("toggle", () => {
+        chevron.setAttribute("data-lucide", details.open ? "minus" : "plus");
+        if (window.lucide) window.lucide.createIcons();
+        if (!details.open) return;
+        mobileAccordion.querySelectorAll(".solution-accordion-item[open]").forEach(openItem => {
+          if (openItem !== details) {
+            openItem.open = false;
+            const otherIcon = openItem.querySelector(".solution-accordion-heading>i:last-child");
+            if (otherIcon) otherIcon.setAttribute("data-lucide", "plus");
+          }
+        });
+        selectSolution(key);
+        if (window.lucide) window.lucide.createIcons();
+      });
+    });
+    if (window.lucide) window.lucide.createIcons();
+  }
+
   // Send enquiries to W3Forms without navigating away from the landing page.
   const form = document.getElementById("enquiryForm");
   const feedback = document.getElementById("formFeedback");
